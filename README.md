@@ -33,8 +33,6 @@ Since then, the bucket has grown beyond Vi to host all Saki Studio tools for Win
 | `saki-vi` | Vi — the original Vi, not Vim. Trilingual (繁中 / 日本語 / EN) | 1.0.0 |
 | `sakiclip-hub` | SakiClip Hub — 跨裝置文字推送中繼站 | 2.0.0 |
 | `sakiclip-client` | SakiClip Client — 跨裝置文字推送用戶端 | 2.0.0 |
-| `sakiagentssh-daemon` | SakiAgentSSH Daemon — Agent-native gRPC execution daemon | 0.2.0 |
-| `sakiagentssh-client` | SakiAgentSSH Client — Agent-native gRPC execution CLI | 0.2.0 |
 
 ---
 
@@ -63,13 +61,17 @@ scoop install sakiclip-hub
 scoop install sakiclip-client
 ```
 
-### SakiAgentSSH
+### SakiAgentSSH — withdrawn / 已撤下
+
+`sakiagentssh-daemon` and `sakiagentssh-client` were removed from this bucket on 2026-12-08. The daemon (`sakisshd`) executes commands and transfers files without authenticating the caller, and by default it listens on the wildcard address `[::0]:19284` in plaintext. If you installed them, uninstall:
+
+`sakiagentssh-daemon` 與 `sakiagentssh-client` 已於 2026-12-08 自本 bucket 移除。daemon（`sakisshd`）在不驗證呼叫者身分的情況下執行指令與傳輸檔案，且預設以明文監聽萬用位址 `[::0]:19284`。如果你安裝過，請移除：
 
 ```powershell
-scoop bucket add sakistudio https://github.com/Saki-tw/Scoop-SakiStudio
-scoop install sakiagentssh-daemon
-scoop install sakiagentssh-client
+scoop uninstall sakiagentssh-daemon sakiagentssh-client
 ```
+
+Details / 細節：[security notice](https://github.com/Saki-tw/SakiSSH-Saki-Agent-Secure-Stream#readme)
 
 ---
 
@@ -88,7 +90,6 @@ GitHub auto-redirects from the old URL, but updating your local bucket is recomm
 
 - **Vi**: Bill Joy's vi, recompiled for Windows. 178 KB. That's it.
 - **SakiClip**: Cross-device text push & file relay. Hub runs the server, Client connects to it.
-- **SakiAgentSSH**: Agent-native cross-machine execution over gRPC/HTTP2.
 
 ---
 
