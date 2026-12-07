@@ -31,8 +31,6 @@ Since then, the bucket has grown beyond Vi to host all Saki Studio tools for Win
 | Package | Description | Version |
 |---------|-------------|---------|
 | `saki-vi` | Vi — the original Vi, not Vim. Trilingual (繁中 / 日本語 / EN) | 1.0.0 |
-| `sakiclip-hub` | SakiClip Hub — 跨裝置文字推送中繼站 | 2.0.0 |
-| `sakiclip-client` | SakiClip Client — 跨裝置文字推送用戶端 | 2.0.0 |
 | `sakiagentssh-daemon` | SakiAgentSSH Daemon — Agent-native gRPC execution daemon | 0.2.0 |
 | `sakiagentssh-client` | SakiAgentSSH Client — Agent-native gRPC execution CLI | 0.2.0 |
 
@@ -53,14 +51,6 @@ vi file.txt   # ready to go
 ```powershell
 winget install SakiStudio.SakiVI
 vi file.txt
-```
-
-### SakiClip
-
-```powershell
-scoop bucket add sakistudio https://github.com/Saki-tw/Scoop-SakiStudio
-scoop install sakiclip-hub
-scoop install sakiclip-client
 ```
 
 ### SakiAgentSSH
@@ -87,7 +77,6 @@ GitHub auto-redirects from the old URL, but updating your local bucket is recomm
 ## About
 
 - **Vi**: Bill Joy's vi, recompiled for Windows. 178 KB. That's it.
-- **SakiClip**: Cross-device text push & file relay. Hub runs the server, Client connects to it.
 - **SakiAgentSSH**: Agent-native cross-machine execution over gRPC/HTTP2.
 
 ---
